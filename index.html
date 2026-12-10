@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<!--
+  EC TECH - site de suporte técnico, comentado para quem está começando.
+  Um site tem 3 partes, e aqui as três estão no mesmo arquivo:
+    HTML (dentro de <body>)  = a estrutura e os textos
+    CSS  (dentro de <style>) = o visual: cores, tamanhos, posições
+    JS   (dentro de <script>)= o comportamento: cliques e animações
+  Para estudar: mude um valor, salve e atualize a página (F5).
+
+  DEU ERRO? Confira:
+   - Imagem não aparece: o nome do arquivo está idêntico, inclusive maiúsculas?
+   - Botão não responde: aperte F12 e leia a aba "Console".
+   - Mudou e nada aconteceu: salve o arquivo e use Ctrl + F5.
+-->
+<head>
+  <!-- =====================================================================
+       CABEÇALHO DO DOCUMENTO (META DADOS E CONFIGURAÇÕES)
+       Aqui ficam as informações invisíveis para o usuário comum, mas essenciais
+       para o navegador, celulares e buscadores como o Google.
+       ===================================================================== -->
+  <meta charset="UTF-8" />
+  <!-- A tag viewport abaixo garante que o site não fique "espremido" no celular -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EC Tech - Reparos de computadores, redes Wi-Fi, manutenção preventiva e suporte técnico presencial e remoto em Betim e região (MG)." />
+  <!-- PRÉVIA DO LINK: título, texto e imagem que aparecem ao enviar o site no WhatsApp.
+       A imagem precisa do endereço completo (https://...). -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://elibarros.github.io/ec-tech-brasil/" />
+  <meta property="og:title" content="EC Tech | Reparos e Suporte Técnico em Betim" />
+  <meta property="og:description" content="Computadores, redes Wi-Fi, impressoras e suporte presencial e remoto. Chame no WhatsApp." />
+  <meta property="og:image" content="https://elibarros.github.io/ec-tech-brasil/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="theme-color" content="#070d19" /> <!-- cor da barra do navegador no celular -->
+  <link rel="canonical" href="https://elibarros.github.io/ec-tech-brasil/" /> <!-- endereço oficial para o Google -->
+  <title>EC Tech | Reparos e Suporte Técnico em Betim - MG</title>
+
+  <!-- Favicon usando sua logo oficial -->
+  <link rel="icon" type="image/svg+xml" href="./logo.svg" />
+
+  <style>
+    /* =====================================================================
+       VARIÁVEIS DE CORES (CSS CUSTOM PROPERTIES)
+       Dica para devs iniciantes: Guardar as cores em variáveis no ":root"
+       permite trocar o tema do site inteiro alterando apenas uma linha!
+       ===================================================================== */
+    :root {
+      --bg-principal: #070d19;       /* Azul quase preto (fundo principal) */
+      --bg-secundario: #0d1629;      /* Azul escuro para cartões e seções */
+      --bg-card-hover: #13203b;      /* Azul levemente mais claro ao passar o mouse */
+      --azul-neon: #29b6f6;          /* Azul vibrante da marca EC Tech */
+      --azul-medio: #0288d1;         /* Azul intermediário para botões e gradientes */
+      --azul-escuro-borda: #1d3557;  /* Cor sutil para linhas divisórias */
+      --texto-principal: #f1f5f9;    /* Branco suave (cansa menos a vista que #ffffff) */
+      --texto-secundario: #94a3b8;   /* Cinza azulado para descrições */
+      --verde-whatsapp: #25d366;     /* Verde oficial para botões de ação rápida */
+      --verde-whatsapp-hover: #1ebe5d;
+      --sombra-azul: 0 10px 30px -10px rgba(41, 182, 246, 0.35);
+    }
+
+    /* =====================================================================
+       RESET BÁSICO E ROLAGEM SUAVE
+       Remove margens padrão dos navegadores para termos controle total.
+       ===================================================================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth; /* Faz a página deslizar suavemente ao clicar no menu */
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-principal);
+      color: var(--texto-principal);
+      line-height: 1.6;
+      overflow-x: hidden; /* Evita barra de rolagem horizontal indesejada */
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =====================================================================
+       ANIMAÇÕES DE ENTRADA (SCROLL REVEAL)
+       Elementos ficam invisíveis e 30px abaixo. Quando entram na tela, ganham
+       ".ativo"; quando saem, perdem. A classe ".js" é criada pelo JavaScript:
+       se ele falhar, o conteúdo continua aparecendo normalmente.
+       ===================================================================== */
+    .js .animar {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+
+    .js .animar.ativo {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Animação contínua de flutuação suave para elementos decorativos */
+    @keyframes flutuar {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes pulsarGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(41, 182, 246, 0.3); }
+      50% { box-shadow: 0 0 28px rgba(41, 182, 246, 0.65); }
+    }
+
+    /* =====================================================================
+       CABEÇALHO / NAVBAR FIXA COM EFEITO VIDRO (GLASSMORPHISM)
+       ===================================================================== */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(7, 13, 25, 0.85);
+      backdrop-filter: blur(12px); /* Efeito de vidro fosco moderno */
+      border-bottom: 1px solid rgba(41, 182, 246, 0.15);
+    }
+
+    .nav-wrapper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 76px;
+    }
+
+    .logo-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.35rem;
+      letter-spacing: 0.5px;
+    }
+
+    .logo-img {
+      height: 46px;
+      width: 46px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid rgba(41, 182, 246, 0.35);
+      box-shadow: 0 0 14px rgba(41, 182, 246, 0.25);
+    }
+
+    .logo-texto span {
+      color: var(--azul-neon);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+      align-items: center;
+    }
+
+    nav a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--texto-secundario);
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--azul-neon);
+    }
+
+    .btn-nav-cta {
+      background: linear-gradient(135deg, var(--azul-medio), var(--azul-neon));
+      color: #050a14 !important;
+      font-weight: 700 !important;
+      padding: 10px 20px;
+      border-radius: 8px;
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+
+    .btn-nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--sombra-azul);
+    }
+
+    /* =====================================================================
+       SEÇÃO HERO (DESTAQUE INICIAL COM FUNDO PC GAMER / TECH EMBUTIDO)
+       ===================================================================== */
+    .hero {
+      position: relative;
+      padding: 150px 0 100px;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      /* Fundo SVG embutido estilo setup PC Gamer RGB Azul + Malha Tecnológica */
+      background-image:
+        radial-gradient(circle at 75% 35%, rgba(41, 182, 246, 0.16), transparent 50%),
+        radial-gradient(circle at 15% 80%, rgba(2, 136, 209, 0.14), transparent 45%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1440' height='800' viewBox='0 0 1440 800'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23070d19'/%3E%3Cstop offset='100%25' stop-color='%230b1930'/%3E%3C/linearGradient%3E%3ClinearGradient id='neon' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0%25' stop-color='%2329b6f6' stop-opacity='0.35'/%3E%3Cstop offset='100%25' stop-color='%230288d1' stop-opacity='0.05'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='1440' height='800' fill='url(%23g1)'/%3E%3Cg stroke='%2329b6f6' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M0 100 H1440 M0 200 H1440 M0 300 H1440 M0 400 H1440 M0 500 H1440 M0 600 H1440 M0 700 H1440'/%3E%3Cpath d='M180 0 V800 M360 0 V800 M540 0 V800 M720 0 V800 M900 0 V800 M1080 0 V800 M1260 0 V800'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      border-bottom: 1px solid var(--azul-escuro-borda);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .badge-local {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(41, 182, 246, 0.12);
+      border: 1px solid rgba(41, 182, 246, 0.35);
+      color: var(--azul-neon);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      line-height: 1.15;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #29b6f6, #7dd3fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.12rem;
+      color: var(--texto-secundario);
+      max-width: 600px;
+      margin-bottom: 32px;
+    }
+
+    .hero-botoes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .btn-principal {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--verde-whatsapp);
+      color: #04130a;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 15px 28px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 24px rgba(37, 211, 102, 0.28);
+    }
+
+    .btn-principal:hover {
+      background: var(--verde-whatsapp-hover);
+      transform: translateY(-3px);
+    }
+
+    .btn-secundario {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(13, 22, 41, 0.8);
+      border: 1px solid var(--azul-neon);
+      color: var(--texto-principal);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 15px 26px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .btn-secundario:hover {
+      background: rgba(41, 182, 246, 0.15);
+      transform: translateY(-3px);
+    }
+
+    /* Cartão flutuante da logo e diagnóstico rápido no Hero */
+    .hero-card-visual {
+      background: rgba(13, 22, 41, 0.88);
+      border: 1px solid rgba(41, 182, 246, 0.3);
+      border-radius: 20px;
+      padding: 32px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      animation: flutuar 5s ease-in-out infinite, pulsarGlow 4s ease-in-out infinite;
+    }
+
+    .pc-gamer {
+      width: 100%;
+      height: auto;
+      margin-bottom: 14px;
+    }
+
+    .status-online {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.85rem;
+      color: #4ade80;
+      background: rgba(74, 222, 128, 0.1);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .ponto-verde {
+      width: 8px;
+      height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+    }
+
+    /* =====================================================================
+       FAIXA DE CREDIBILIDADE (BASEADA NO CURRÍCULO: +1 ANO DE EXPERIÊNCIA)
+       ===================================================================== */
+    .destaques-barra {
+      background: var(--bg-secundario);
+      border-bottom: 1px solid var(--azul-escuro-borda);
+      padding: 32px 0;
+    }
+
+    .destaques-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      text-align: center;
+    }
+
+    .destaque-item .destaque-titulo {
+      font-size: 1.55rem;
+      color: var(--azul-neon);
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .destaque-item p {
+      font-size: 0.92rem;
+      color: var(--texto-secundario);
+    }
+
+    /* =====================================================================
+       SEÇÕES PADRÃO E TÍTULOS
+       ===================================================================== */
+    section {
+      padding: 90px 0;
+    }
+
+    .secao-cabecalho {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+
+    .secao-subtitulo {
+      color: var(--azul-neon);
+      text-transform: uppercase;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .secao-cabecalho h2 {
+      font-size: clamp(1.8rem, 3vw, 2.4rem);
+      margin-bottom: 14px;
+    }
+
+    .secao-cabecalho p {
+      color: var(--texto-secundario);
+    }
+
+    /* =====================================================================
+       GRID DE SERVIÇOS (6 CARDS INTERATIVOS)
+       ===================================================================== */
+    .servicos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr)); /* min() impede o cartão de passar da tela */
+      gap: 24px;
+    }
+
+    .servico-card {
+      background: var(--bg-secundario);
+      border: 1px solid var(--azul-escuro-borda);
+      border-radius: 16px;
+      padding: 30px;
+      transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .servico-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--azul-neon);
+      background: var(--bg-card-hover);
+      box-shadow: var(--sombra-azul);
+    }
+
+    .servico-icone {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: rgba(41, 182, 246, 0.12);
+      border: 1px solid rgba(41, 182, 246, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--azul-neon);
+      margin-bottom: 20px;
+    }
+
+    .servico-card h3 {
+      font-size: 1.25rem;
+      margin-bottom: 10px;
+      color: var(--texto-principal);
+    }
+
+    .servico-card p {
+      color: var(--texto-secundario);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .btn-card-selecionar {
+      background: transparent;
+      border: none;
+      color: var(--azul-neon);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0;
+      transition: gap 0.25s;
+    }
+
+    .btn-card-selecionar:hover {
+      gap: 10px;
+    }
+
+    /* =====================================================================
+       SEÇÃO SOBRE / EXPERIÊNCIA TÉCNICA
+       ===================================================================== */
+    .sobre-box {
+      background: linear-gradient(145deg, #0d1629, #091222);
+      border: 1px solid var(--azul-escuro-borda);
+      border-radius: 20px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .lista-diferenciais {
+      list-style: none;
+      margin-top: 24px;
+      display: grid;
+      gap: 14px;
+    }
+
+    .lista-diferenciais li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--texto-secundario);
+    }
+
+    .check-azul {
+      color: var(--azul-neon);
+      font-weight: bold;
+    }
+
+    .card-experiencia {
+      background: rgba(7, 13, 25, 0.75);
+      border: 1px solid rgba(41, 182, 246, 0.25);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .card-experiencia h3 {
+      color: var(--azul-neon);
+      font-size: 1.1rem;
+      margin-bottom: 12px;
+    }
+
+    /* =====================================================================
+       FORMULÁRIO INTELIGENTE DE ORÇAMENTO + CONTATO E ENDEREÇO
+       ===================================================================== */
+    .contato-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .info-contato-card {
+      background: var(--bg-secundario);
+      border: 1px solid var(--azul-escuro-borda);
+      border-radius: 16px;
+      padding: 32px;
+    }
+
+    .info-item {
+      display: flex;
+      gap: 14px;
+      margin-bottom: 22px;
+      align-items: flex-start;
+    }
+
+    .info-item-icone {
+      background: rgba(41, 182, 246, 0.14);
+      color: var(--azul-neon);
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1.2rem;
+    }
+
+    .info-item strong {
+      display: block;
+      font-size: 0.95rem;
+      color: var(--texto-principal);
+    }
+
+    .info-item span, .info-item a {
+      font-size: 0.92rem;
+      color: var(--texto-secundario);
+      transition: color 0.2s;
+    }
+
+    .info-item a:hover {
+      color: var(--azul-neon);
+    }
+
+    .form-box {
+      background: var(--bg-secundario);
+      border: 1px solid rgba(41, 182, 246, 0.3);
+      border-radius: 16px;
+      padding: 34px;
+      box-shadow: var(--sombra-azul);
+    }
+
+    .campo-grupo {
+      margin-bottom: 20px;
+    }
+
+    .campo-grupo label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--texto-principal);
+    }
+
+    .campo-grupo input,
+    .campo-grupo select,
+    .campo-grupo textarea {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--azul-escuro-borda);
+      background: #070d19;
+      color: var(--texto-principal);
+      font-size: 0.98rem;
+      font-family: inherit;
+      transition: border-color 0.25s;
+    }
+
+    .campo-grupo input:focus,
+    .campo-grupo select:focus,
+    .campo-grupo textarea:focus {
+      outline: none;
+      border-color: var(--azul-neon);
+    }
+
+    .btn-enviar-whats {
+      width: 100%;
+      padding: 16px;
+      border: none;
+      border-radius: 10px;
+      background: var(--verde-whatsapp);
+      color: #04130a;
+      font-weight: 800;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .btn-enviar-whats:hover {
+      background: var(--verde-whatsapp-hover);
+      transform: translateY(-2px);
+    }
+
+    /* =====================================================================
+       RODAPÉ E BOTÃO FLUTUANTE DO WHATSAPP
+       ===================================================================== */
+    footer {
+      background: #040811;
+      border-top: 1px solid var(--azul-escuro-borda);
+      padding: 40px 0 28px;
+      text-align: center;
+      color: var(--texto-secundario);
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin: 16px 0;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a:hover {
+      color: var(--azul-neon);
+    }
+
+    .whatsapp-flutuante {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--verde-whatsapp);
+      color: #04130a;
+      font-weight: 800;
+      padding: 14px 20px;
+      border-radius: 999px;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.25s;
+    }
+
+    .whatsapp-flutuante:hover {
+      transform: scale(1.06);
+    }
+
+    /* Efeito do mouse nos cartões.
+       DICA: quando duas regras brigam, vence a mais específica (com mais classes).
+       Por isso repetimos as classes da animação aqui. */
+    .js .servico-card.animar.ativo {
+      transition: opacity 0.7s, transform 0.3s, border-color 0.3s, background 0.3s;
+    }
+    .js .servico-card.animar.ativo:hover {
+      transform: translateY(-6px);
+    }
+
+    /* Ícones SVG
+       DICA: "currentColor" faz o ícone usar a mesma cor do texto ao redor. */
+    .icone {
+      width: 1.2em;               /* "em" acompanha o tamanho da letra */
+      height: 1.2em;
+      flex-shrink: 0;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      vertical-align: -0.2em;
+    }
+    .btn-enviar-whats { display: flex; align-items: center; justify-content: center; gap: 10px; }
+
+    /* Textos que antes tinham style="..." direto no HTML */
+    .texto-suave { color: var(--texto-secundario); }
+    .sobre-titulo { font-size: 2rem; margin-bottom: 16px; }
+    .passo { color: var(--texto-secundario); font-size: 0.95rem; margin-bottom: 14px; }
+    .passo:last-child { margin-bottom: 0; }
+    .hero .cartao-titulo { color: var(--texto-principal); font-weight: 700; margin: 0; }
+    .hero .cartao-texto { font-size: 0.92rem; margin: 8px 0 0; }
+    .info-titulo { font-size: 1.3rem; margin-bottom: 24px; }
+    .info-item:last-child { margin-bottom: 0; }
+    #sobre { padding-top: 20px; }
+    .rodape-marca { display: flex; justify-content: center; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .rodape-marca img { border-radius: 6px; }
+    .rodape-marca strong { color: var(--texto-principal); font-size: 1.1rem; }
+    .rodape-marca span { color: var(--azul-neon); }
+    footer .direitos { font-size: 0.82rem; margin-top: 12px; }
+    .campo-grupo :focus-visible { box-shadow: 0 0 0 3px rgba(41, 182, 246, 0.35); }
+
+    /* Detalhes de acabamento */
+    section { scroll-margin-top: 60px; }   /* o menu fixo não cobre o título */
+    #botaoMenu { display: none; background: none; border: 0; color: var(--texto-principal); font-size: 1.7rem; cursor: pointer; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--azul-neon); outline-offset: 3px; } /* para quem usa teclado */
+    footer { padding-bottom: 96px; }       /* espaço para o botão flutuante */
+    .info-item > div { min-width: 0; overflow-wrap: anywhere; } /* e-mail longo quebra linha */
+    @media (prefers-reduced-motion: reduce) {  /* respeita quem desativou animações */
+      html { scroll-behavior: auto; }
+      * { animation: none !important; transition: none !important; }
+    }
+
+    /* =====================================================================
+       RESPONSIVIDADE PARA CELULARES E TABLETS
+       ===================================================================== */
+    @media (max-width: 900px) {
+      .hero-grid, .sobre-box, .contato-grid {
+        grid-template-columns: 1fr;
+      }
+      #botaoMenu {
+        display: block;
+      }
+      nav {
+        display: none;              /* menu começa escondido */
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: var(--bg-secundario);
+        padding: 20px;
+      }
+      nav.aberto {
+        display: block;             /* o JavaScript coloca essa classe ao clicar */
+      }
+      nav ul {
+        flex-direction: column;     /* um item embaixo do outro */
+      }
+      .hero {
+        padding-top: 120px;
+      }
+      .sobre-box, .form-box, .info-contato-card {
+        padding: 22px;              /* menos margem interna no celular */
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- =====================================================================
+     BIBLIOTECA DE ÍCONES (SVG)
+     DICA: cada <symbol> é desenhado uma vez só e reaproveitado com
+     <use href="#nome">. Isso evita repetir código e deixa tudo leve.
+     ===================================================================== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none">
+  <symbol id="i-local" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="i-ferramenta" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-raio" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  <symbol id="i-enviar" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+</svg>
+
+  <!-- =====================================================================
+       CABEÇALHO DE NAVEGAÇÃO
+       ===================================================================== -->
+  <header>
+    <div class="container nav-wrapper">
+      <a href="#inicio" class="logo-link">
+        <img src="./logo.svg" alt="Logo EC Tech" class="logo-img" />
+        <div class="logo-texto">EC <span>TECH</span></div>
+      </a>
+
+      <!-- Botão do menu: só aparece em telas pequenas (veja o @media no CSS) -->
+      <button type="button" id="botaoMenu" aria-label="Abrir menu" aria-expanded="false"><svg class="icone" aria-hidden="true"><use href="#i-menu"/></svg></button>
+
+      <nav id="menu">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#sobre">Experiência</a></li>
+          <li><a href="#contato">Localização e Contato</a></li>
+          <li><a href="#orcamento" class="btn-nav-cta">Pedir Orçamento</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- DICA: <main> marca o conteúdo principal da página (ajuda leitores de tela) -->
+  <main>
+  <!-- =====================================================================
+       SEÇÃO HERO (APRESENTAÇÃO PRINCIPAL)
+       ===================================================================== -->
+  <section id="inicio" class="hero">
+    <div class="container hero-grid">
+      <div class="animar">
+        <div class="badge-local"><svg class="icone" aria-hidden="true"><use href="#i-local"/></svg> Atendimento Presencial e Remoto · Betim e Região (MG)</div>
+        <h1>Problema no computador, notebook ou <span>rede Wi-Fi?</span></h1>
+        <p>
+          Manutenção preventiva e corretiva, montagem de PCs, configuração de redes e suporte técnico ágil com transparência e foco na solução definitiva do seu equipamento.
+        </p>
+
+        <div class="hero-botoes">
+          <a href="https://wa.me/5531991201058?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20EC%20Tech%20e%20preciso%20de%20suporte%20t%C3%A9cnico." target="_blank" rel="noopener" class="btn-principal">
+            <svg class="icone" aria-hidden="true"><use href="#i-chat"/></svg> Chamar no WhatsApp
+          </a>
+          <a href="#servicos" class="btn-secundario">
+            <svg class="icone" aria-hidden="true"><use href="#i-ferramenta"/></svg> Conhecer Serviços
+          </a>
+        </div>
+      </div>
+
+      <div class="animar">
+      <div class="hero-card-visual">
+        <!-- Ilustração em SVG: desenho feito com código, não perde qualidade -->
+        <img class="pc-gamer" src="./pc-gamer.svg" alt="Ilustração de um computador gamer" />
+        <div class="status-online">
+          <span class="ponto-verde"></span> Suporte Técnico Disponível
+        </div>
+        <p class="cartao-titulo">EC Tech · Betim/MG</p>
+        <p class="cartao-texto">
+          Diagnóstico claro, sem enrolação e atendimento direto pelo WhatsApp.
+        </p>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       BARRA DE DESTAQUES (BASEADA NA SUA EXPERIÊNCIA PRÁTICA)
+       ===================================================================== -->
+  <div class="destaques-barra">
+    <div class="container destaques-grid">
+      <div class="destaque-item animar">
+        <p class="destaque-titulo">+1 Ano</p>
+        <p>De experiência prática em suporte e manutenção de TI</p>
+      </div>
+      <div class="destaque-item animar">
+        <p class="destaque-titulo">Presencial e Remoto</p>
+        <p>Atendimento em Betim/MG ou online sem sair de casa</p>
+      </div>
+      <div class="destaque-item animar">
+        <p class="destaque-titulo">6 Especialidades</p>
+        <p>Hardware, softwares, redes, impressoras e eletrônica</p>
+      </div>
+      <div class="destaque-item animar">
+        <p class="destaque-titulo">Orçamento Rápido</p>
+        <p>Triagem direta pelo WhatsApp com resposta ágil</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SEÇÃO DE SERVIÇOS
+       Dica: o atributo data-servico guarda uma informação no link. O JavaScript
+       lê esse valor e já seleciona o serviço no formulário lá embaixo!
+       ===================================================================== -->
+  <section id="servicos">
+    <div class="container">
+      <div class="secao-cabecalho animar">
+        <span class="secao-subtitulo">O que resolvemos</span>
+        <h2>Serviços Especializados em Tecnologia</h2>
+        <p>Soluções completas para residências, home office e pequenos negócios em Betim e região.</p>
+      </div>
+
+      <div class="servicos-grid">
+        <!-- Card 1 -->
+        <div class="servico-card animar">
+          <div>
+            <div class="servico-icone" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="14" x="2" y="3" rx="2"></rect>
+                  <line x1="8" x2="16" y1="21" y2="21"></line>
+                  <line x1="12" x2="12" y1="17" y2="21"></line>
+                </svg></div>
+            <h3>Computadores</h3>
+            <p>Montagem de PCs (escritório e gamer), limpeza interna, troca de pasta térmica, upgrades de SSD/memória e manutenção corretiva.</p>
+          </div>
+          <a href="#orcamento" class="btn-card-selecionar" data-servico="Computador">Solicitar orçamento →</a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="servico-card animar">
+          <div>
+            <div class="servico-icone" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg></div>
+            <h3>Programas</h3>
+            <p>Formatação limpa, instalação e atualização de Windows, pacotes Office, drivers oficiais, antivírus e otimização de desempenho.</p>
+          </div>
+          <a href="#orcamento" class="btn-card-selecionar" data-servico="Programas">Solicitar orçamento →</a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="servico-card animar">
+          <div>
+            <div class="servico-icone" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12.55a11 11 0 0 1 14.08 0"></path>
+                  <path d="M1.42 9a16 16 0 0 1 21.16 0"></path>
+                  <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+                  <line x1="12" x2="12.01" y1="20" y2="20"></line>
+                </svg></div>
+            <h3>Redes e Wi-Fi</h3>
+            <p>Configuração de roteadores, repetidores, melhoria de sinal Wi-Fi, crimpagem de cabos de rede e solução de quedas de conexão.</p>
+          </div>
+          <a href="#orcamento" class="btn-card-selecionar" data-servico="Redes e Wi-Fi">Solicitar orçamento →</a>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="servico-card animar">
+          <div>
+            <div class="servico-icone" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                  <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                  <rect width="12" height="8" x="6" y="14"></rect>
+                </svg></div>
+            <h3>Impressoras</h3>
+            <p>Instalação via USB ou rede Wi-Fi, compartilhamento entre computadores, resolução de erros de fila e manutenção básica.</p>
+          </div>
+          <a href="#orcamento" class="btn-card-selecionar" data-servico="Impressora">Solicitar orçamento →</a>
+        </div>
+
+        <!-- Card 5 -->
+        <div class="servico-card animar">
+          <div>
+            <div class="servico-icone" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="2" x2="22" y1="12" y2="12"></line>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                </svg></div>
+            <h3>Suporte Remoto</h3>
+            <p>Resolução rápida de erros de sistema, lentidão e configurações de software à distância com total segurança e praticidade.</p>
+          </div>
+          <a href="#orcamento" class="btn-card-selecionar" data-servico="Suporte remoto">Solicitar orçamento →</a>
+        </div>
+
+        <!-- Card 6 -->
+        <div class="servico-card animar">
+          <div>
+            <div class="servico-icone" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22v-5"></path>
+                  <path d="M9 8V2"></path>
+                  <path d="M15 8V2"></path>
+                  <path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"></path>
+                </svg></div>
+            <h3>Pequenos Reparos Eletrônicos</h3>
+            <p>Reparo de cabos, conectores, pontos de solda e substituição de componentes eletrônicos básicos com precisão.</p>
+          </div>
+          <a href="#orcamento" class="btn-card-selecionar" data-servico="Reparo eletrônico">Solicitar orçamento →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SEÇÃO SOBRE / EXPERIÊNCIA PROFISSIONAL
+       ===================================================================== -->
+  <section id="sobre">
+    <div class="container">
+      <div class="sobre-box animar">
+        <div>
+          <span class="secao-subtitulo">Por que escolher a EC Tech</span>
+          <h2 class="sobre-titulo">Experiência prática e diagnóstico honesto</h2>
+          <p class="texto-suave">
+            Com mais de <strong>1 ano de atuação no mercado de suporte técnico e manutenção</strong>, a EC Tech nasceu para oferecer um atendimento próximo, técnico e direto ao ponto em Betim e região.
+          </p>
+
+          <ul class="lista-diferenciais">
+            <li><span class="check-azul"><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg></span> Explicação clara do defeito em linguagem simples, sem termos complicados.</li>
+            <li><span class="check-azul"><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg></span> Foco em manutenção preventiva para evitar perda de dados e gastos maiores.</li>
+            <li><span class="check-azul"><svg class="icone" aria-hidden="true"><use href="#i-check"/></svg></span> Flexibilidade de atendimento remoto ou visita técnica agendada.</li>
+          </ul>
+        </div>
+
+        <div class="card-experiencia">
+          <h3><svg class="icone" aria-hidden="true"><use href="#i-raio"/></svg> Como funciona o atendimento?</h3>
+          <p class="passo">
+            <strong>1. Relato rápido:</strong> Você preenche o formulário abaixo ou chama direto no WhatsApp.
+          </p>
+          <p class="passo">
+            <strong>2. Triagem técnica:</strong> Avaliamos se o problema pode ser resolvido remotamente na hora ou presencialmente.
+          </p>
+          <p class="passo">
+            <strong>3. Serviço e testes:</strong> Serviço executado com transparência e testes completos antes da entrega.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SEÇÃO DE CONTATO, ENDEREÇO E FORMULÁRIO WHATSAPP
+       ===================================================================== -->
+  <section id="contato">
+    <div class="container">
+      <div class="secao-cabecalho animar">
+        <span class="secao-subtitulo">Fale Conosco</span>
+        <h2>Conte o que aconteceu com seu equipamento</h2>
+        <p>Preencha os campos abaixo e nossa mensagem já vai formatada direto para o WhatsApp.</p>
+      </div>
+
+      <div class="contato-grid">
+        <!-- Coluna da Esquerda: Endereço, E-mail, Instagram e Telefone -->
+        <div class="info-contato-card animar">
+          <h3 class="info-titulo">Canais Diretos & Localização</h3>
+
+          <div class="info-item">
+            <div class="info-item-icone" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg></div>
+            <div>
+              <strong>Endereço de Atendimento</strong>
+              <span>Bairro São João · Betim e região - MG</span>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-item-icone" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+                  <line x1="12" x2="12.01" y1="18" y2="18"></line>
+                </svg></div>
+            <div>
+              <strong>WhatsApp / Telefone</strong>
+              <a href="https://wa.me/5531991201058" target="_blank" rel="noopener">(31) 99120-1058</a>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-item-icone" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg></div>
+            <div>
+              <strong>E-mail</strong>
+              <a href="mailto:elibarroscardozo@gmail.com">elibarroscardozo@gmail.com</a>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-item-icone" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                </svg></div>
+            <div>
+              <strong>Instagram Oficial</strong>
+              <a href="https://instagram.com/ectechbrasil" target="_blank" rel="noopener">@ectechbrasil</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coluna da Direita: Formulário que monta a mensagem para o WhatsApp -->
+        <div id="orcamento" class="form-box animar">
+          <form id="formOrcamento">
+            <div class="campo-grupo">
+              <label for="nome">Seu nome *</label>
+              <input type="text" id="nome" name="nome" placeholder="Ex: João Silva" required />
+            </div>
+
+            <div class="campo-grupo">
+              <label for="servico">Qual serviço você precisa? *</label>
+              <select id="servico" name="servico" required>
+                <option value="" disabled selected>Selecione uma opção</option>
+                <option value="Computador">Computador (Montagem / Manutenção)</option>
+                <option value="Programas">Programas / Formatação</option>
+                <option value="Redes e Wi-Fi">Redes e Wi-Fi</option>
+                <option value="Impressora">Impressora</option>
+                <option value="Suporte remoto">Suporte remoto</option>
+                <option value="Reparo eletrônico">Reparo eletrônico</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="problema">Descreva o problema *</label>
+              <textarea id="problema" name="problema" rows="4" placeholder="Ex: Meu computador está ligando mas não dá vídeo, ou o Wi-Fi cai toda hora..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn-enviar-whats">
+              <svg class="icone" aria-hidden="true"><use href="#i-enviar"/></svg> Enviar orçamento pelo WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+
+  <!-- =====================================================================
+       RODAPÉ
+       ===================================================================== -->
+  <footer>
+    <div class="container">
+      <div class="rodape-marca">
+        <img src="./logo.svg" alt="EC Tech" width="32" height="32" />
+        <strong>EC <span>TECH</span></strong>
+      </div>
+      <p>São João · Betim e região - MG · (31) 99120-1058</p>
+      <div class="footer-links">
+        <a href="https://wa.me/5531991201058" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://instagram.com/ectechbrasil" target="_blank" rel="noopener">Instagram (@ectechbrasil)</a>
+        <a href="mailto:elibarroscardozo@gmail.com">E-mail</a>
+      </div>
+      <p class="direitos">© <span id="ano">2026</span> EC Tech · Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Botão flutuante fixo no canto inferior direito -->
+  <a href="https://wa.me/5531991201058?text=Ol%C3%A1!%20Gostaria%20de%20um%20or%C3%A7amento%20com%20a%20EC%20Tech." target="_blank" rel="noopener" class="whatsapp-flutuante" aria-label="Falar no WhatsApp">
+    <svg class="icone" aria-hidden="true"><use href="#i-chat"/></svg> WhatsApp
+  </a>
+
+  <!-- =====================================================================
+       JAVASCRIPT (INTERATIVIDADE E AUTOMAÇÃO)
+       Dica para devs iniciantes: Colocamos o <script> no final do <body> para
+       garantir que todo o HTML já foi carregado antes de o código rodar.
+       ===================================================================== -->
+  <script>
+    // DICA: tudo depois de // é comentário. O navegador ignora; serve para quem lê.
+
+    // "const" cria um nome fixo. getElementById busca um elemento pelo id do HTML.
+    const NUMERO_WHATSAPP = '5531991201058';   // 55 = Brasil, 31 = DDD
+    const menu = document.getElementById('menu');
+    const botaoMenu = document.getElementById('botaoMenu');
+    const campoServico = document.getElementById('servico');
+
+    // 1. MENU DO CELULAR
+    // addEventListener significa: "quando acontecer isso, execute aquilo".
+    botaoMenu.addEventListener('click', () => {
+      const aberto = menu.classList.toggle('aberto');   // coloca ou tira a classe
+      botaoMenu.setAttribute('aria-expanded', aberto);  // avisa leitores de tela
+    });
+
+    menu.addEventListener('click', () => {              // fecha ao escolher um item
+      menu.classList.remove('aberto');
+      botaoMenu.setAttribute('aria-expanded', 'false');
+    });
+
+    // Tecla Esc também fecha o menu (bom para quem usa teclado)
+    document.addEventListener('keydown', (evento) => {
+      if (evento.key === 'Escape' && menu.classList.contains('aberto')) {
+        menu.classList.remove('aberto');
+        botaoMenu.setAttribute('aria-expanded', 'false');
+        botaoMenu.focus();
+      }
+    });
+
+    // 2. CARTÕES JÁ ESCOLHEM O SERVIÇO NO FORMULÁRIO
+    // querySelectorAll pega TODOS os elementos; forEach repete para cada um.
+    document.querySelectorAll('[data-servico]').forEach((link) => {
+      link.addEventListener('click', () => {
+        campoServico.value = link.dataset.servico;      // lê o data-servico do HTML
+      });
+    });
+
+    // ERRO COMUM: "required" aceita um campo preenchido só com espaços.
+    // Aqui avisamos o navegador que isso também é inválido.
+    document.querySelectorAll('#nome, #problema').forEach((campo) => {
+      campo.addEventListener('input', () => {
+        campo.setCustomValidity(campo.value.trim() ? '' : 'Preencha este campo.');
+      });
+    });
+
+    // 3. FORMULÁRIO -> WHATSAPP (não precisa de servidor)
+    document.getElementById('formOrcamento').addEventListener('submit', (evento) => {
+      evento.preventDefault();                          // impede a página de recarregar
+
+      const nome = document.getElementById('nome').value.trim();  // trim tira espaços sobrando
+      const problema = document.getElementById('problema').value.trim();
+
+      // Crases permitem colocar variáveis no texto com ${ }. \n pula linha.
+      const mensagem =
+        `Olá, EC Tech! Gostaria de solicitar um orçamento.\n\n` +
+        `*Nome:* ${nome}\n` +
+        `*Serviço:* ${campoServico.value}\n` +
+        `*Problema relatado:* ${problema}`;
+
+      // encodeURIComponent prepara acentos e símbolos para ir dentro de um link
+      window.open(`https://wa.me/${NUMERO_WHATSAPP}?text=${encodeURIComponent(mensagem)}`, '_blank', 'noopener');
+    });
+
+    // 4. ANO AUTOMÁTICO NO RODAPÉ
+    document.getElementById('ano').textContent = new Date().getFullYear();
+
+    // 5. APARECER E SUMIR AO ROLAR (INTERSECTION OBSERVER)
+    // O "if" só liga a animação se o navegador tiver suporte.
+    if ('IntersectionObserver' in window) {
+      document.documentElement.classList.add('js');
+
+      const observador = new IntersectionObserver((entradas) => {
+        entradas.forEach((entrada) => {
+          // true = entrou na tela (coloca a classe); false = saiu (tira)
+          entrada.target.classList.toggle('ativo', entrada.isIntersecting);
+        });
+      }, { threshold: 0.08 });                          // 8% visível já conta
+
+      document.querySelectorAll('.animar').forEach((elemento) => observador.observe(elemento));
+    }
+  </script>
+</body>
+</html>
