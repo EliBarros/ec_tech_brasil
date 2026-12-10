@@ -37,7 +37,7 @@ HTML5, CSS3 e JavaScript puro. Não precisa instalar nada nem ter servidor.
 
 ## Como rodar
 ```bash
-git clone https://github.com/EliBarros/ec-tech-brasil.git
+git clone https://github.com/EliBarros/ec_tech_brasil.git
 ```
 Abra o `index.html` no navegador, com os arquivos de imagem na mesma pasta.
 
