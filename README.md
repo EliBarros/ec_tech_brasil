@@ -2,7 +2,7 @@
 
 Página da **EC Tech** (suporte, manutenção, redes e Wi-Fi em Betim e região, MG), com código comentado em português para quem está aprendendo.
 
-**Site:** https://elibarros.github.io/ec-tech-brasil/
+**Site:** https://elibarros.github.io/ec_tech_brasil/
 
 ## Tecnologias
 HTML5, CSS3 e JavaScript puro. Não precisa instalar nada nem ter servidor.
